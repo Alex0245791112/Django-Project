@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="album-detail">
+    <div class="album-info">
+        <h2>{{ album.title }} by {{ album.artist }}</h2>
+        <p>Genre: {{ album.genre }}</p>
+        <p>Release Year: {{ album.release_year }}</p>
+    </div>
+
+    <div class="reviews-section">
+        <h3>Reviews</h3>
+        <ul class="reviews-list">
+            {% for review in album.reviews.all %}
+                <li class="review rating-{{ review.rating }}">
+                    <span class="stars"></span>
+                    {{ review.comment }}
+                </li>
+            {% empty %}
+                <li>No reviews yet for this album.</li>
+            {% endfor %}
+        </ul>
+
+        {% if user.is_authenticated %}
+            <h4>Add a review:</h4>
+            <form method="post" action="{% url 'add_review' album.id %}">
+                {% csrf_token %}
+
+                <label>Rating:</label>
+                <div class="star-rating">
+                    <input type="radio" name="rating" id="star5" value="5" required>
+                    <label for="star5">★</label>
+
+                    <input type="radio" name="rating" id="star4" value="4">
+                    <label for="star4">★</label>
+
+                    <input type="radio" name="rating" id="star3" value="3">
+                    <label for="star3">★</label>
+
+                    <input type="radio" name="rating" id="star2" value="2">
+                    <label for="star2">★</label>
+
+                    <input type="radio" name="rating" id="star1" value="1">
+                    <label for="star1">★</label>
+                </div>
+
+                <label for="comment">Comment:</label>
+                <textarea name="comment" id="comment" placeholder="Write your review..." required></textarea>
+
+                <button type="submit">Submit Review</button>
+            </form>
+        {% else %}
+            <p>Login to add a review.</p>
+        {% endif %}
+    </div>
+
+    <a href="{% url 'home' %}">Back to Home</a>
+</div>
+{% endblock %}

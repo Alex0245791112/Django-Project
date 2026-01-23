@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Metal Album Reviews</h1>
+
+<div class="albums-container">
+    {% for album in albums %}
+    <div class="album-card">
+        <h3><a href="{% url 'album_detail' album.pk %}">{{ album.title }}</a></h3>
+        <p>Artist: {{ album.artist }}</p>
+        <p>Released: {{ album.release_year }}</p>
+
+        <ul class="reviews-list">
+            {% for review in album.reviews.all %}
+            <li class="review rating-{{ review.rating }}">
+                <span class="stars"></span>
+                {{ review.text }}
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
